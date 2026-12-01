@@ -69,12 +69,12 @@ def main():
             'response_type':'code', 'scope':SCOPE, 'access_type':'offline',
             'prompt':'consent', 'state':state, 'code_challenge':challenge,
             'code_challenge_method':'S256'}
-        print('请在自己的浏览器打开下面的网址，登录个人 Gmail 并自行确认授权：', flush=True)
+        print('Open this URL in your browser and authorize your Gmail account:', flush=True)
         print(client['auth_uri'] + '?' + urllib.parse.urlencode(params), flush=True)
         server.handle_request()
         server.server_close()
         if 'code' not in result:
-            raise RuntimeError('未收到有效授权；请重新运行程序。')
+            raise RuntimeError('No valid authorization received; run the program again.')
         fresh = post(client['token_uri'], {'code':result['code'], 'client_id':client['client_id'],
             'client_secret':client['client_secret'], 'redirect_uri':REDIRECT,
             'grant_type':'authorization_code', 'code_verifier':verifier})
@@ -84,20 +84,20 @@ def main():
         headers={'Authorization': 'Bearer ' + auth})
     with urllib.request.urlopen(request, timeout=30) as response:
         labels = json.load(response).get('labels', [])
-    target = next((x for x in labels if x.get('name') == '学校邮件'), None)
+    target = next((x for x in labels if x.get('name') == 'Organization Mail'), None)
     if not target:
-        print('没有找到“学校邮件”标签，请确认登录的是个人 Gmail。')
+        print('Organization Mail label not found; check the signed-in Gmail account.')
         return 1
     url = 'https://gmail.googleapis.com/gmail/v1/users/me/labels/' + urllib.parse.quote(target['id'], safe='')
     request = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + auth})
     with urllib.request.urlopen(request, timeout=30) as response:
         label = json.load(response)
-    print('连接成功。“学校邮件”标签下邮件数量：' + str(label.get('messagesTotal', '未知')))
+    print('Connected. Messages with the Organization Mail label: ' + str(label.get('messagesTotal', 'unknown')))
     return 0
 
 if __name__ == '__main__':
     try:
         sys.exit(main())
     except (OSError, ValueError, KeyError, urllib.error.URLError, RuntimeError) as exc:
-        print('连接失败：' + str(exc), file=sys.stderr)
+        print('Connection failed: ' + str(exc), file=sys.stderr)
         sys.exit(1)
