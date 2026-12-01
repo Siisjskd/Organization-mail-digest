@@ -1,0 +1,9 @@
+credentials.json
+token*.json
+discord-webhook
+digest-state*
+*.log
+__pycache__/
+*.pyc
+*.env
+.env
