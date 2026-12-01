@@ -15,7 +15,7 @@ def send_digest(summary):
     parts = parsed.path.strip('/').split('/')
     if parsed.scheme != 'https' or parsed.hostname != 'discord.com' or len(parts) != 4 or parts[:2] != ['api', 'webhooks'] or not parts[2].isdigit() or not parts[3] or parsed.query or parsed.fragment or parsed.username or parsed.password or parsed.port:
         raise ValueError('Discord webhook configuration is invalid')
-    text = '📬 学校邮件定时摘要\n\n' + summary + '\n\n请以原邮件为准；附件未自动读取。'
+    text = 'Organization email digest\n\n' + summary + '\n\nPlease check the original email; attachments are not read.'
     chunks = [text[i:i + 900] for i in range(0, len(text), 900)]
     for i, chunk in enumerate(chunks):
         prefix = f'({i + 1}/{len(chunks)})\n' if len(chunks) > 1 else ''
