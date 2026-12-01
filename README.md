@@ -30,6 +30,4 @@ Requires Python 3.9+, Gmail API access, a Google OAuth desktop client, and a wor
 
 ## Limitations and privacy
 
-Email content is sent to the service backing Copilot and summaries go to the configured email and Discord destinations. Process only mail you are permitted to share. Attachments are not read and summaries can be inaccurate: check the originals. More than 20 messages causes a run to fail without advancing the cursor. Failures and retries can result in repeated notifications. Timestamp-based tracking can miss older messages that arrive late or are labeled after a previous run.
-
-Do not commit credentials, OAuth tokens, webhook URLs, state files, logs, emails, or private notes.
+Email content is sent to the service backing Copilot and summaries go to the configured email and Discord destinations. Process only mail you are permitted to share. Attachments are not read and summaries can be inaccurate: check the originals. More than 20 messages causes a run to fail without advancing the cursor. Failures and retries can result in repeated notifications. 
